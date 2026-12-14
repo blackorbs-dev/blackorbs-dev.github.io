@@ -1,9 +1,9 @@
 {
   "files": {
-    "main.css": "/static/css/main.7eb6e417.css",
-    "main.js": "/static/js/main.22cf0f3c.js",
-    "static/css/769.b3cbb36b.chunk.css": "/static/css/769.b3cbb36b.chunk.css",
-    "static/js/769.ddc9ee8b.chunk.js": "/static/js/769.ddc9ee8b.chunk.js",
+    "main.css": "/static/css/main.b08a0af7.css",
+    "main.js": "/static/js/main.2b6b2d12.js",
+    "static/css/769.e8a80663.chunk.css": "/static/css/769.e8a80663.chunk.css",
+    "static/js/769.4a56178a.chunk.js": "/static/js/769.4a56178a.chunk.js",
     "static/media/movie1.png": "/static/media/movie1.ef3d156e2ed26022faab.png",
     "static/media/movie2.png": "/static/media/movie2.36fc811d3a770cda4f51.png",
     "static/media/web2.png": "/static/media/web2.d81e1c1bb241b8ba7b7d.png",
@@ -24,7 +24,6 @@
     "static/media/chat4.png": "/static/media/chat4.d4ef1bc1cadac561870d.png",
     "static/media/card5.png": "/static/media/card5.a3943b8f65a388779314.png",
     "static/media/gpa4.png": "/static/media/gpa4.9854cd0b2bdb5fa97293.png",
-    "static/media/resume.pdf": "/static/media/resume.feda9f5ef7b34b741d97.pdf",
     "static/media/chat5.png": "/static/media/chat5.4a7f06be8b71be891643.png",
     "static/media/chat6.png": "/static/media/chat6.4ad6918555c5cc8b04a5.png",
     "static/media/gpa3.png": "/static/media/gpa3.c3e71b9615cdbc3af38f.png",
@@ -35,11 +34,12 @@
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/gpa1.png": "/static/media/gpa1.84e491ae0381acaae8af.png",
     "static/media/premium_pips.png": "/static/media/premium_pips.0256b783745e84965707.png",
+    "static/media/Jamiu_Akinyemi_Resume_FullStack.pdf": "/static/media/Jamiu_Akinyemi_Resume_FullStack.8e35082a2fc99041b824.pdf",
+    "static/media/Jamiu_Akinyemi_Resume.pdf": "/static/media/Jamiu_Akinyemi_Resume.da7a2c4409d177291f85.pdf",
     "static/media/neonwave.png": "/static/media/neonwave.a91463771b6fab9643f2.png",
     "static/media/speLogo.png": "/static/media/speLogo.5d4f9562f4f0619e305c.png",
     "static/media/manOnTable.svg": "/static/media/manOnTable.8f117eb207e57ed8f89d67d595aceb45.svg",
     "static/media/contactMailDark.svg": "/static/media/contactMailDark.1db650d351729a0f17b4e3104e6a7b7a.svg",
-    "static/media/quoraLogo.png": "/static/media/quoraLogo.85eb29f4d52320c8ed99.png",
     "static/media/giftcard8.png": "/static/media/giftcard8.3415fad2a52f476a4b33.png",
     "static/media/developerActivity.svg": "/static/media/developerActivity.2c0445cae86f4243433a2f5a22b2c031.svg",
     "static/media/techuLogo.jpg": "/static/media/techuLogo.35683363786309c889d4.jpg",
@@ -47,19 +47,19 @@
     "static/media/google_play_cert.jpeg": "/static/media/google_play_cert.10d9c09705cdfb7dce95.jpeg",
     "static/media/upworkLogo.jpg": "/static/media/upworkLogo.bde403a4a377fb638be1.jpg",
     "static/media/skill.svg": "/static/media/skill.35a147662ab0a1d15e579690446e0258.svg",
-    "index.html": "/index.html",
     "static/media/slick.svg": "/static/media/slick.2630a3e3eab21c607e21.svg",
     "static/media/slick.eot": "/static/media/slick.a4e97f5a2a64f0ab1323.eot",
+    "index.html": "/index.html",
     "static/media/slick.ttf": "/static/media/slick.c94f7671dcc99dce43e2.ttf",
     "static/media/slick.woff": "/static/media/slick.295183786cd8a1389865.woff",
     "static/media/talksCardBack.svg": "/static/media/talksCardBack.73ed1545d58273ba64b0.svg",
-    "main.7eb6e417.css.map": "/static/css/main.7eb6e417.css.map",
-    "main.22cf0f3c.js.map": "/static/js/main.22cf0f3c.js.map",
-    "769.b3cbb36b.chunk.css.map": "/static/css/769.b3cbb36b.chunk.css.map",
-    "769.ddc9ee8b.chunk.js.map": "/static/js/769.ddc9ee8b.chunk.js.map"
+    "main.b08a0af7.css.map": "/static/css/main.b08a0af7.css.map",
+    "main.2b6b2d12.js.map": "/static/js/main.2b6b2d12.js.map",
+    "769.e8a80663.chunk.css.map": "/static/css/769.e8a80663.chunk.css.map",
+    "769.4a56178a.chunk.js.map": "/static/js/769.4a56178a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.7eb6e417.css",
-    "static/js/main.22cf0f3c.js"
+    "static/css/main.b08a0af7.css",
+    "static/js/main.2b6b2d12.js"
   ]
 }
