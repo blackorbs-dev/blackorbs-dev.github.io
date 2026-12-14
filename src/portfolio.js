@@ -4,11 +4,16 @@
 
 import emoji from "react-easy-emoji";
 import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+import mobileResume from "./assets/resume/Jamiu_Akinyemi_Resume.pdf";
+import fullStackResume from "./assets/resume/Jamiu_Akinyemi_Resume_FullStack.pdf";
+
+const playStoreUrl = packageId =>
+  `https://play.google.com/store/apps/details?id=${packageId}`;
 
 // Splash Screen
 
 const splashScreen = {
-  enabled: true, // set false to disable splash screen
+  enabled: false, // set true to show the splash animation before the page loads
   animation: splashAnimation,
   duration: 2000 // Set animation duration as per your animation
 };
@@ -21,11 +26,23 @@ const illustration = {
 
 const greeting = {
   username: "Jamiu Akinyemi",
-  title: "Hi all, I'm Jamiu",
-  subTitle: emoji(
-    "Enthusiastic Mobile App Developer 🚀 having an experience of building Mobile applications with Java / Kotlin / Flutter and some other cool libraries and SDKs."
-  ),
-  resumeLink: "https://cdn.jsdelivr.net/gh/blackorbs-dev/files@main/resume.pdf", // Set to empty to hide the button
+  title: "Hi, I'm Jamiu",
+  role: "Senior Mobile Engineer",
+  subTitle:
+    "I build and ship production apps with native Android, Kotlin Multiplatform and Flutter, and the backends behind them. 5+ years across fintech, social and real-time products.",
+  // The first resume is the main button, any others show as text links below it
+  resumes: [
+    {
+      label: "Download my resume",
+      file: mobileResume,
+      fileName: "Jamiu_Akinyemi_Resume.pdf"
+    },
+    {
+      label: "Hiring for full-stack? Get that resume instead",
+      file: fullStackResume,
+      fileName: "Jamiu_Akinyemi_Resume_FullStack.pdf"
+    }
+  ],
   displayGreeting: true // Set false to hide this section, defaults to true
 };
 
@@ -35,10 +52,8 @@ const socialMediaLinks = {
   github: "https://github.com/blackorbs-dev",
   linkedin: "https://www.linkedin.com/in/blackorbs",
   gmail: "blackorbs.dev@gmail.com",
-  // gitlab: "https://gitlab.com/saadpasta",
-  // facebook: "https://www.facebook.com/saad.pasta7",
-  // medium: "https://medium.com/@saadpasta",
   stackoverflow: "https://stackoverflow.com/users/7904082/akinyemi-jamiu",
+  blog: "https://foxxytech.blogspot.com/",
   // Instagram, Twitter and Kaggle are also supported in the links!
   // To customize icons and social links, tweak src/components/SocialMedia
   display: true // Set true to display this section, defaults to false
@@ -48,14 +63,20 @@ const socialMediaLinks = {
 
 const skillsSection = {
   title: "What I do",
-  subTitle: "Passionate about leveraging technology to connect people and businesses, I am eager to contribute to innovative projects in a dynamic and collaborative environment using below tech stacks",
+  subTitle:
+    "I take mobile products from architecture to store release, and build the APIs and real-time features they depend on.",
   skills: [
     emoji(
-      "⚡ Develop highly interactive and responsive User Interfaces for your mobile applications"
+      "⚡ Native Android and cross-platform apps with Jetpack Compose, Compose Multiplatform and Flutter"
     ),
-    emoji("⚡ Cross-platform development with Flutter framework"),
     emoji(
-      "⚡ Integration of third party services such as Firebase/ RESTFul API / Admob and other Ads Monetisation SDKs"
+      "⚡ Fintech flows: secure authentication, tiered KYC, wallets and payment links"
+    ),
+    emoji(
+      "⚡ Real-time features: audio/video calls and live streaming with LiveKit, chat and live tracking over WebSocket and GraphQL"
+    ),
+    emoji(
+      "⚡ Python and FastAPI backends with Redis caching, deployed on Render"
     )
   ],
 
@@ -63,45 +84,99 @@ const skillsSection = {
 https://fontawesome.com/icons?d=gallery */
 
   softwareSkills: [
+    {skillName: "android", fontAwesomeClassname: "fab fa-android"},
+    {skillName: "flutter", fontAwesomeClassname: "fab fa-flutter"},
+    {skillName: "dart", fontAwesomeClassname: "fab fa-dart-lang"},
+    {skillName: "java", fontAwesomeClassname: "fab fa-java"},
+    {skillName: "python", fontAwesomeClassname: "fab fa-python"},
+    {skillName: "aws", fontAwesomeClassname: "fab fa-aws"},
+    {skillName: "google play", fontAwesomeClassname: "fab fa-google-play"},
+    {skillName: "app store", fontAwesomeClassname: "fab fa-app-store-ios"},
+    {skillName: "github", fontAwesomeClassname: "fab fa-github"},
+    {skillName: "figma", fontAwesomeClassname: "fab fa-figma"}
+  ],
+
+  // Full toolset, shown as grouped tags below the intro
+  skillGroups: [
     {
-      skillName: "android",
-      fontAwesomeClassname: "fab fa-android"
+      name: "Mobile",
+      items: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Kotlin Multiplatform",
+        "Compose Multiplatform",
+        "Flutter",
+        "Dart",
+        "Java",
+        "Android SDK"
+      ]
     },
     {
-      skillName: "java",
-      fontAwesomeClassname: "fab fa-java"
+      name: "Architecture & state",
+      items: [
+        "Clean Architecture",
+        "MVVM",
+        "MVI",
+        "BLoC",
+        "Riverpod",
+        "Provider",
+        "Coroutines",
+        "Flow"
+      ]
     },
     {
-      skillName: "kotlin",
-      fontAwesomeClassname: "fas fa-code"
+      name: "Backend & real-time",
+      items: [
+        "Python",
+        "FastAPI",
+        "Redis",
+        "REST",
+        "GraphQL",
+        "WebSocket",
+        "LiveKit (WebRTC)",
+        "AWS AppSync & Cognito",
+        "Firebase"
+      ]
     },
     {
-      skillName: "flutter",
-      fontAwesomeClassname: "fab fa-flutter"
+      name: "Device & connectivity",
+      items: [
+        "BLE",
+        "NFC",
+        "GPS / Location",
+        "CameraX",
+        "ML Kit",
+        "Room",
+        "WorkManager"
+      ]
     },
     {
-      skillName: "dart",
-      fontAwesomeClassname: "fab fa-dart-lang"
+      name: "Testing & delivery",
+      items: [
+        "JUnit",
+        "Espresso",
+        "Mockito",
+        "Robolectric",
+        "GitHub Actions",
+        "Firebase App Distribution",
+        "Play Console",
+        "App Store Connect"
+      ]
     },
     {
-      skillName: "play console",
-      fontAwesomeClassname: "fab fa-google-play"
+      name: "Web",
+      items: ["HTML", "CSS", "JavaScript", "jQuery"]
     },
     {
-      skillName: "amazon app store",
-      fontAwesomeClassname: "fab fa-amazon"
-    },
-    {
-      skillName: "sqlite",
-      fontAwesomeClassname: "fas fa-database"
-    },
-    {
-      skillName: "firebase",
-      fontAwesomeClassname: "fas fa-fire"
-    },
-    {
-      skillName: "android studio",
-      fontAwesomeClassname: "fas fa-laptop"
+      name: "AI-assisted development",
+      items: [
+        "Claude Code",
+        "Codex",
+        "Gemini",
+        "GitHub Copilot",
+        "MCP servers",
+        "Agentic workflows"
+      ]
     }
   ],
   display: true // Set false to hide this section, defaults to true
@@ -110,26 +185,21 @@ https://fontawesome.com/icons?d=gallery */
 // Education Section
 
 const educationInfo = {
-  display: false, // Set false to hide this section, defaults to true
+  display: true, // Set false to hide this section, defaults to true
   schools: [
     {
-      schoolName: "First Technical University",
+      schoolName: "First Technical University, Ibadan",
       logo: require("./assets/images/techuLogo.jpg"),
-      subHeader: "Bachelors Degree in Petroleum Engineering",
-      duration: "December 2019 - August 2024",
-      desc: "Participated in the research of XXX and published 3 papers.",
-      descBullets: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
-      ]
+      subHeader: "B.Eng, Petroleum Engineering",
+      duration: "2019 – 2024",
+      desc: "GPA 4.62 / 5.0"
     },
     {
-      schoolName: "Stanford University",
+      schoolName: "Federal Polytechnic, Ede",
       logo: require("./assets/images/fpeLogo.png"),
-      subHeader: "Bachelor of Science in Computer Science",
-      duration: "September 2013 - April 2017",
-      desc: "Ranked top 10% in the program. Took courses about Software Engineering, Web Security, Operating Systems, ...",
-      descBullets: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit"]
+      subHeader: "National Diploma, Computer Engineering",
+      duration: "2016 – 2018",
+      desc: "GPA 3.65 / 4.0"
     }
   ]
 };
@@ -137,71 +207,91 @@ const educationInfo = {
 // Your top 3 proficient stacks/tech experience
 
 const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
+  viewSkillBars: false, //Set it to true to show Proficiency Section
   experience: [
     {
-      Stack: "UI Design", //Insert stack or technology you have experience in
-      progressPercentage: "80%" //Insert relative proficiency in percentage
-    },
-    {
-      Stack: "Native Android Development",
-      progressPercentage: "95%"
+      Stack: "Native Android Development", //Insert stack or technology you have experience in
+      progressPercentage: "95%" //Insert relative proficiency in percentage
     },
     {
       Stack: "Cross-platform Development",
-      progressPercentage: "60%"
-    },
-    {
-      Stack: "Testing and Debugging",
-      progressPercentage: "88%"
+      progressPercentage: "90%"
     }
   ],
   displayCodersrank: false // Set true to display codersrank badges section need to changes your username in src/containers/skillProgress/skillProgress.js:17:62, defaults to false
 };
 
 // Work experience section
+// companylogo is optional: without it the card shows the company's initial
 
 const workExperiences = {
   display: true, //Set it to true to show workExperiences Section
   experience: [
     {
+      role: "Mobile Engineer",
+      company: "WayaLinks",
+      date: "Mar 2026 – Nov 2026",
+      descBullets: [
+        "Led the full-scale revamp of the WayaQuick payment app with a scalable architecture and design system, improving stability, performance and UX.",
+        "Built across core fintech modules: secure authentication, tiered KYC onboarding, wallet management and payment links.",
+        "Integrated LiveKit (WebRTC) for audio/video calls and live streaming on WayaGram, including co-hosting, in-stream product promotion and virtual gifting.",
+        "Fixed critical bugs across account creation, PIN security, Groups, Posts and Moments, and shipped releases to Google Play and the App Store."
+      ]
+    },
+    {
+      role: "Mobile Engineer (Flutter)",
+      company: "Jadara Innovations Ltd",
+      descBullets: [
+        "Built 1of8Billion, a Flutter social app with real-time chat and BLE discovery of nearby users.",
+        "Architected the data layer on GraphQL with AWS AppSync and Cognito for real-time sync and authentication."
+      ]
+    },
+    {
+      role: "Flutter Developer",
+      company: "Yiino",
+      date: "Aug 2025 – Feb 2026",
+      descBullets: [
+        "Implemented real-time order updates over WebSocket and integrated REST backends.",
+        "Built Google Maps live tracking, route optimization and navigation, with Riverpod managing state across complex data flows."
+      ]
+    },
+    {
       role: "Android Developer",
-      company: "Freelance (Upwork, Fiverr)",
+      company: "Neonwave",
+      companylogo: require("./assets/images/neonwave.png"),
+      date: "Dec 2024 – Jul 2025",
+      descBullets: [
+        "Built CHATS, an offline-first NGO field-agent app with liveness detection (ML Kit + CameraX), Bluetooth fingerprint capture, OpenCV iris scanning and secure NFC transfer.",
+        "Used Room and WorkManager for offline storage and background sync, and automated builds and distribution with GitHub Actions and Firebase App Distribution."
+      ]
+    },
+    {
+      role: "Android Developer",
+      company: "GiftCard8",
+      companylogo: require("./assets/images/giftcard8.png"),
+      date: "Nov 2024 – Apr 2025",
+      descBullets: [
+        "Built CardHive, a gift-card trading app, and maintained ValueSwap, growing installs from 50K to 100K+ while reducing ANRs.",
+        "Built Compose UIs from Figma, integrated REST APIs and shipped crash fixes from Play Console monitoring."
+      ]
+    },
+    {
+      role: "Lead Mobile Developer (Flutter)",
+      company: "Premium Pips Limited",
+      companylogo: require("./assets/images/premium_pips.png"),
+      date: "Sep 2024 – Nov 2024",
+      descBullets: [
+        "Led development of the Pepoz social platform app and contributed to technical decisions and planning."
+      ]
+    },
+    {
+      role: "Android Developer",
+      company: "Freelance",
       companylogo: require("./assets/images/upworkLogo.jpg"),
-      date: "April 2022 – Present",
-      // desc: "Developed and uploaded numerous apps to the Google Play Store.",
+      date: "Apr 2022 – Aug 2024",
       descBullets: [
-        "Developed and uploaded numerous apps to the Google Play Store achieving 20,000+ installs in first month and over 500 Daily Active Users (DAU)",
-        "Managed app listings, updates, and user feedback, ensuring compliance with Google Play Store guidelines for smooth app launches",
-        "Generated $1000+ Monthly revenue through effective implementation of monetization strategies using Google AdMob and other Ads SDKs to maximize revenue potential while maintaining a positive user experience",
-        "Integrated a variety of SDKs such as Firebase Cloud Messaging, Firestore, and Cloud Storage to enhance app capabilities and user engagement"
-      ]
-    },
-    {
-      role: "Computer Engineer Intern",
-      company: "Qaslat Programming and Engineering House",
-      companylogo: require("./assets/images/quoraLogo.png"),
-      date: "Oct 2017 – Feb 2018",
-      // desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      descBullets: [
-        "Gained hands-on experience in software installation and system testing",
-        "Performed upgrade/new installation of Windows OS and other software programs (Microsoft package, Avast Security) on various systems (HP, Dell, Asus, Lenovo)",
-        "Provided technical support and performed computer repairs",
-        "Collaborated with the engineering team to ensure smooth operation of various systems",
-        "⁠Enhanced technical skills and practical problem-solving abilities within a professional environment"
-      ]
-    },
-    {
-      role: "Blog Writer",
-      company: "Kefblog",
-      companylogo: require("./assets/images/kefblogLogo.png"),
-      date: "May 2017 – Sep 2022",
-      // desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      descBullets: [
-        "Created and published over a hundred engaging and informative contents to boost visibility and readership",
-        "⁠Optimized content for search engines (SEO) to enhance website traffic achieving 14,000+ monthly website visits",
-        "⁠Enhanced website functionality and improved user experience",
-        "Maintained the website's technical aspects to ensure seamless performance"
+        "Published multiple Play Store apps, reaching 20K+ installs and 500+ daily active users in the first month.",
+        "Earned $1K+ a month through AdMob without compromising UX, and integrated Firebase (FCM, Firestore, Cloud Storage)."
       ]
     }
   ]
@@ -216,43 +306,180 @@ const openSource = {
 };
 
 // Some big projects you have worked on
+// A project needs either `images` (screenshot carousel) or `icon` (Font Awesome class)
 
 const bigProjects = {
   title: "Projects",
-  subtitle: "SOME PROJECTS THAT I HAVE WORKED ON SHOWCASING MY EXPERTISE",
+  subtitle:
+    "Products I built end to end, open source work and apps on Google Play",
+  featured: [
+    {
+      icon: "fas fa-tags",
+      projectName: "Shop All-in-One: Compare Price",
+      projectDesc:
+        "Price comparison app I built end to end. The FastAPI backend runs on Render, using asyncio for concurrent requests, background fetching to keep data fresh and Redis caching for faster responses.",
+      tags: ["Kotlin Multiplatform", "Compose", "FastAPI", "Redis"],
+      footerLink: [
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("qalbit.shopallinone")
+        }
+      ]
+    },
+    {
+      icon: "fas fa-comments",
+      projectName: "PayTok",
+      projectDesc:
+        "Social platform with mobile and web clients, an admin dashboard and a backend on Render. Covers authentication, posts, reactions, comments, profiles, notifications and admin moderation.",
+      tags: ["Mobile", "Web", "Admin dashboard", "Backend"]
+    },
+    {
+      icon: "fas fa-code-branch",
+      projectName: "Flutter Camera Plugin",
+      projectDesc:
+        "Open source contribution to the official Flutter plugin: switching cameras during an active video recording on Android, across the native implementation and the Flutter API.",
+      tags: ["Open source", "Flutter", "Android"],
+      footerLink: [
+        {
+          name: "View plugin on GitHub",
+          url: "https://github.com/flutter/packages/tree/main/packages/camera"
+        }
+      ]
+    },
+    {
+      icon: "fas fa-closed-captioning",
+      projectName: "AI Subtitle Video Player",
+      projectDesc:
+        "Video player app published on Google Play, built with a shared Kotlin codebase and Compose UI.",
+      tags: ["Kotlin Multiplatform", "Compose Multiplatform"],
+      footerLink: [
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("code.bot.aisubvideoplayer")
+        }
+      ]
+    },
+    {
+      icon: "fas fa-book-open",
+      projectName: "Daily Qur'an and Hadith",
+      projectDesc:
+        "Qur'an and Hadith app published on Google Play, built with a shared Kotlin codebase and Compose UI.",
+      tags: ["Kotlin Multiplatform", "Compose Multiplatform"],
+      footerLink: [
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("code.bot.dailyquran")
+        }
+      ]
+    },
+    {
+      icon: "fas fa-box-open",
+      projectName: "Split APK Installer & Manager",
+      projectDesc:
+        "Native Android app for installing and managing split APKs, published on Google Play.",
+      tags: ["Native Android"],
+      footerLink: [
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("code.bot.apkinstaller")
+        }
+      ]
+    }
+  ],
   projects: [
     {
       images: [
-        require("./assets/images/ecomm1.png"),
-        require("./assets/images/ecomm2.png"),
-        require("./assets/images/ecomm3.png"),
-        require("./assets/images/ecomm4.png")
+        require("./assets/images/chat1.png"),
+        require("./assets/images/chat2.png"),
+        require("./assets/images/chat3.png"),
+        require("./assets/images/chat4.png"),
+        require("./assets/images/chat5.png"),
+        require("./assets/images/chat6.png")
       ],
-      // image: require("./assets/images/appshow.gif"),
-      projectName: "E-commerce App",
-      projectDesc: "App built with Java. Utilises Firebase Firestore and Cloud Storage",
+      projectName: "CHATS Field Agent App",
+      projectDesc:
+        "Offline-first app for NGO field agents to onboard and manage beneficiaries, with fingerprint capture, face liveness detection, OpenCV iris scanning and encrypted NFC transfer.",
+      tags: ["Kotlin", "CameraX", "ML Kit", "NFC"],
       footerLink: [
-        // {
-        //   name: "Visit Website",
-        //   url: "http://saayahealth.com/"
-        // }
-        //  you can add extra buttons here.
+        {
+          name: "View project",
+          url: "https://appdistribution.firebase.dev/i/60525e52d96110a7"
+        }
       ]
     },
     {
       images: [
-        require("./assets/images/seller1.png"),
-        require("./assets/images/seller2.png"),
-        require("./assets/images/seller3.gif")
+        require("./assets/images/card1.png"),
+        require("./assets/images/card2.png"),
+        require("./assets/images/card3.png"),
+        require("./assets/images/card4.png"),
+        require("./assets/images/card5.png")
       ],
-      // image: require("./assets/images/nextuLogo.webp"),
-      projectName: "Seller App",
-      projectDesc: "App built with Kotlin and Jetpack Compose for UI",
+      projectName: "CardHive",
+      projectDesc:
+        "Gift-card trading app with an explore-first experience. I also maintained its sister app, ValueSwap.",
+      tags: ["Kotlin", "Jetpack Compose", "REST"],
       footerLink: [
-        // {
-        //   name: "Visit Website",
-        //   url: "http://nextu.se/"
-        // }
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("com.maaz.cardhive")
+        },
+        {
+          name: "ValueSwap",
+          url: playStoreUrl("com.valueswap.app")
+        }
+      ]
+    },
+    {
+      images: [
+        require("./assets/images/dua1.png"),
+        require("./assets/images/dua2.png"),
+        require("./assets/images/dua3.png"),
+        require("./assets/images/dua4.png"),
+        require("./assets/images/dua5.png")
+      ],
+      projectName: "Citadel of the Believer",
+      projectDesc:
+        "App for reading daily duas and checking prayer times, with 1K+ downloads on Google Play.",
+      tags: ["Native Android"],
+      footerLink: [
+        {
+          name: "Get it on Google Play",
+          url: playStoreUrl("code.bot.citadelofbeliever")
+        }
+      ]
+    },
+    {
+      images: [
+        require("./assets/images/web1.png"),
+        require("./assets/images/web2.png"),
+        require("./assets/images/web3.png"),
+        require("./assets/images/web4.png")
+      ],
+      projectName: "Jet Browser and File Downloader",
+      projectDesc:
+        "Browser with a built-in download manager, using OkHttp for network calls.",
+      tags: ["Kotlin", "Jetpack Compose", "OkHttp"],
+      footerLink: [
+        {
+          name: "View on GitHub",
+          url: "https://github.com/blackorbs-dev/JetFileDownloader"
+        }
+      ]
+    },
+    {
+      images: [
+        require("./assets/images/movie1.png"),
+        require("./assets/images/movie2.png")
+      ],
+      projectName: "Movies Finder",
+      projectDesc: "Movie search app with a tested, Jetpack-based codebase.",
+      tags: ["Kotlin", "Coroutines", "Retrofit", "Hilt", "JUnit"],
+      footerLink: [
+        {
+          name: "View on GitHub",
+          url: "https://github.com/blackorbs-dev/MovieFinder"
+        }
       ]
     },
     {
@@ -262,47 +489,14 @@ const bigProjects = {
         require("./assets/images/gpa3.png"),
         require("./assets/images/gpa4.png")
       ],
-      // image: require("./assets/images/nextuLogo.webp"),
       projectName: "GPA Calculator",
-      projectDesc: "App developed with Flutter for compatibility with Andoid and iOS devices.",
+      projectDesc: "Grade calculator for Android and iOS from one codebase.",
+      tags: ["Flutter"],
       footerLink: [
         {
-          name: "View Video",
+          name: "View video",
           url: "https://www.youtube.com/@blackorbs"
         }
-      ]
-    },
-    {
-      images: [
-        require("./assets/images/movie1.png"),
-        require("./assets/images/movie2.png")
-      ],
-      // image: require("./assets/images/nextuLogo.webp"),
-      projectName: "Movies Finder App",
-      projectDesc: "App built with Kotlin. Utiilises Coroutines, Retrofit, Hilt, JUnit and some Jetpack Libraries",
-      footerLink: [
-        {
-          name: "View Project on Github",
-          url: "https://github.com/blackorbs-dev/MovieFinder"
-        }
-      ]
-    },
-    {
-      images: [
-        require("./assets/images/web1.png"),
-        require("./assets/images/web2.png"),
-        require("./assets/images/web3.png"),
-        require("./assets/images/web4.png"),
-        require("./assets/images/web5.png")
-      ],
-      // image: require("./assets/images/nextuLogo.webp"),
-      projectName: "Web Browser and File Downloader App",
-      projectDesc: "App built with Java. Utilises OkHttp for network calls",
-      footerLink: [
-        // {
-        //   name: "Visit Website",
-        //   url: "http://nextu.se/"
-        // }
       ]
     }
   ],
@@ -311,19 +505,47 @@ const bigProjects = {
 
 // Achievement Section
 // Include certificates, talks etc
+// A card needs either `image` or `icon` (Font Awesome class)
 
 const achievementSection = {
-  title: emoji("Achievements And Certifications 🏆 "),
-  subtitle:
-    "Achievements, Certifications, Award Letters and Some Cool Stuff that I have done !",
+  title: "Certifications and Community",
+  subtitle: "Certificates I've earned and communities I've led or taught in",
 
   achievementsCards: [
     {
-      title: "Sololearn Programming Courses Certificate of Completion",
+      title: "Google Play Store Listing Certificate",
       subtitle:
-        "Certificate in Java, Python and Kotlin showcasing my theoretical and practical understanding of the programming languages.",
+        "Google Play Academy certification in building effective store listings: metadata, visuals and conversion.",
+      image: require("./assets/images/google_play_cert.jpeg"),
+      roundImage: true, // crops to a circle
+      imageAlt: "Google Play Academy Store Listing Certificate badge",
+      footerLink: [
+        {
+          name: "View certificate",
+          url: "https://www.credential.net/1f76a4dd-4b8c-4b1e-8d87-e11840892dc0#acc.sj0NoRTQ"
+        }
+      ]
+    },
+    {
+      title: "Android Developer Lead, GDSC",
+      subtitle:
+        "Led Android development for the Google Developer Student Club, Nov 2022 – Mar 2023.",
+      icon: "fab fa-android",
+      footerLink: []
+    },
+    {
+      title: "Python Bootcamp Instructor, SPE",
+      subtitle:
+        "Taught the Python bootcamp for the Society of Petroleum Engineers Tech-U Chapter, May – Jun 2024. Also recognised as a valued member and program advisor.",
+      image: require("./assets/images/speLogo.png"),
+      imageAlt: "SPE International logo",
+      footerLink: []
+    },
+    {
+      title: "Sololearn Programming Certificates",
+      subtitle: "Completed courses in Java, Python and Kotlin.",
       image: require("./assets/images/sololearn.png"),
-      imageAlt: "",
+      imageAlt: "Sololearn logo",
       footerLink: [
         {
           name: "Java",
@@ -338,28 +560,6 @@ const achievementSection = {
           url: "https://api2.sololearn.com/v2/certificates/CT-3VHPMS23/image/png"
         }
       ]
-    },
-    {
-      title: "Society of Petroleum Engineering Tech-U Chapter Certificate of Appreciation",
-      subtitle:
-        "Award for being a valued member and program advisor. Also nominated for Python Bootcamp Instructor role.",
-      image: require("./assets/images/speLogo.png"),
-      imageAlt: "Google Assistant Action Logo",
-      footerLink: []
-    },
-
-    {
-      title: "Multi-platform Coiled Tubing Fatigue Life Estimation Software",
-      subtitle: "Developed a software that can be used by Oil and Gas companies to estimate the fatigue life of Coiled Tubing Equipment and ensure timely retirement of the equipment to prevent unexpected failure and ensure personnel safety. This software was developed with Flutter and can run on macOS, Windows, Linux, Android and iOS",
-      image: require("./assets/images/coilTubing.jpeg"),
-      imageAlt: "PWA Logo",
-      footerLink: [
-        // {name: "Certification", url: ""},
-        {
-          name: "Final Year Project",
-          url: "https://pakistan-olx-1.firebaseapp.com/"
-        }
-      ]
     }
   ],
   display: true // Set false to hide this section, defaults to true
@@ -368,22 +568,15 @@ const achievementSection = {
 // Blogs Section
 
 const blogSection = {
-  title: "Blogs",
-  subtitle:
-    "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
+  title: "Blog",
+  subtitle: "Where I write about tech",
+  displayMediumBlogs: "false", // Set true to display fetched medium blogs instead of hardcoded ones
   blogs: [
     {
-      url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",
-      title: "Win a Google Assistant Tshirt and $200 in Google Cloud Credits",
+      url: "https://foxxytech.blogspot.com/",
+      title: "FoxxyTech",
       description:
-        "Do you want to win $200 and Google Assistant Tshirt by creating a Google Assistant Action in less then 30 min?"
-    },
-    {
-      url: "https://medium.com/@saadpasta/why-react-is-the-best-5a97563f423e",
-      title: "Why REACT is The Best?",
-      description:
-        "React is a JavaScript library for building User Interface. It is maintained by Facebook and a community of individual developers and companies."
+        'My tech blog. I customized the source with HTML, CSS, JavaScript and jQuery: automatic "Read Also" links, Disqus comments and an email-subscribe popup I built myself.'
     }
   ],
   display: false // Set false to hide this section, defaults to true
@@ -392,48 +585,33 @@ const blogSection = {
 // Talks Sections
 
 const talkSection = {
-  title: "TALKS",
-  subtitle: emoji(
-    "I LOVE TO SHARE MY LIMITED KNOWLEDGE AND GET A SPEAKER BADGE 😅"
-  ),
-
-  talks: [
-    {
-      title: "Build Actions For Google Assistant",
-      subtitle: "Codelab at GDG DevFest Karachi 2019",
-      slides_url: "https://bit.ly/saadpasta-slides",
-      event_url: "https://www.facebook.com/events/2339906106275053/"
-    }
-  ],
+  title: "Talks",
+  subtitle: "",
+  talks: [],
   display: false // Set false to hide this section, defaults to true
 };
 
 // Podcast Section
 
 const podcastSection = {
-  title: emoji("Podcast 🎙️"),
-  subtitle: "I LOVE TO TALK ABOUT MYSELF AND TECHNOLOGY",
-
-  // Please Provide with Your Podcast embeded Link
-  podcast: [
-    "https://anchor.fm/codevcast/embed/episodes/DevStory---Saad-Pasta-from-Karachi--Pakistan-e9givv/a-a15itvo"
-  ],
+  title: "Podcast",
+  subtitle: "",
+  podcast: [], // Podcast embed links
   display: false // Set false to hide this section, defaults to true
 };
 
-// Resume Section
+// Resume Section (header link to the download button)
 const resumeSection = {
   title: "Resume",
   subtitle: "Feel free to download my resume",
-
-  // Please Provide with Your Podcast embeded Link
   display: true // Set false to hide this section, defaults to true
 };
 
 const contactInfo = {
-  title: emoji("Contact Me ☎️"),
+  title: "Let's work together",
   subtitle:
-    "I'm eager to connect with like-minded professionals, share insights, and explore opportunities that enable me to drive innovation and create positive change, both locally and globally.",
+    "Have a mobile or full-stack role, or a product that needs building? Send me an email and tell me about it.",
+  headline: "Senior Mobile Engineer: Android, Kotlin Multiplatform and Flutter",
   number: "+2348168156922",
   email_address: "blackorbs.dev@gmail.com"
 };

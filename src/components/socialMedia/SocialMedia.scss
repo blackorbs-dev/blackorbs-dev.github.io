@@ -68,7 +68,12 @@
   background-color: $instagram;
 }
 
+.blog i {
+  background-color: $buttonColor;
+}
+
 /* Hover Transition */
+.blog i:hover,
 .twitter i:hover,
 .google i:hover,
 .gitlab i:hover,

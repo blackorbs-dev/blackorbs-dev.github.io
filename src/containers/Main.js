@@ -54,11 +54,11 @@ const Main = () => {
             <Greeting />
             <Skills />
             <StackProgress />
-            <Education />
             <WorkExperience />
             {/* <Projects /> Uncomment to display github projects */}
             <StartupProject />
             <Achievement />
+            <Education />
             <Blogs />
             <Talks />
             <Twitter />

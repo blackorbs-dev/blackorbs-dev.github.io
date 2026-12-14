@@ -1,0 +1,25 @@
+@import "../../_globalColor";
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tag-list-centered {
+  justify-content: center;
+}
+.tag-list li {
+  background: $tagBackground;
+  color: $buttonColor;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.dark-mode .tag-list li {
+  background: $tagBackgroundDark;
+  color: $tagTextDark;
+}

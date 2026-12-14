@@ -14,6 +14,7 @@ export default function Greeting() {
   if (!greeting.displayGreeting) {
     return null;
   }
+  const [mainResume, ...otherResumes] = greeting.resumes || [];
   return (
     <Fade bottom duration={1000} distance="40px">
       <div className="greet-main" id="greeting">
@@ -27,6 +28,7 @@ export default function Greeting() {
                 {greeting.title}{" "}
                 <span className="wave-emoji">{emoji("👋")}</span>
               </h1>
+              <p className="greeting-role">{greeting.role}</p>
               <p
                 className={
                   isDark
@@ -39,16 +41,26 @@ export default function Greeting() {
               <SocialMedia />
               <div className="button-greeting-div">
                 <Button text="Contact me" href="#contact" />
-                {greeting.resumeLink && (
-                  <a
-                    href={require("./resume.pdf")}
-                    download="Resume.pdf"
-                    className="download-link-button"
-                  >
-                    <Button text="Download my resume" />
-                  </a>
+                {mainResume && (
+                  <Button
+                    text={mainResume.label}
+                    href={mainResume.file}
+                    download={mainResume.fileName}
+                  />
                 )}
               </div>
+              {otherResumes.map(resume => (
+                <a
+                  key={resume.fileName}
+                  className={
+                    isDark ? "resume-text-link dark-mode" : "resume-text-link"
+                  }
+                  href={resume.file}
+                  download={resume.fileName}
+                >
+                  {resume.label}
+                </a>
+              ))}
             </div>
           </div>
           <div className="greeting-image-div">

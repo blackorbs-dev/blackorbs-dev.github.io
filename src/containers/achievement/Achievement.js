@@ -43,6 +43,8 @@ export default function Achievement() {
                     title: card.title,
                     description: card.subtitle,
                     image: card.image,
+                    icon: card.icon,
+                    roundImage: card.roundImage,
                     imageAlt: card.imageAlt,
                     footer: card.footerLink
                   }}

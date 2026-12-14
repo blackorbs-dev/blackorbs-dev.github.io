@@ -3,119 +3,103 @@ import "./StartupProjects.scss";
 import {bigProjects} from "../../portfolio";
 import {Fade} from "react-reveal";
 import StyleContext from "../../contexts/StyleContext";
+import TagList from "../../components/tagList/TagList";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 
-export default function StartupProject() {
-  function openUrlInNewTab(url) {
-    if (!url) {
-      return;
-    }
-    var win = window.open(url, "_blank");
-    win.focus();
-  }
+const sliderSettings = {
+  dots: true,
+  infinite: false,
+  slidesToShow: 1,
+  slidesToScroll: 1
+};
 
+function ProjectLinks({links, projectName}) {
+  if (!links || !links.length) {
+    return null;
+  }
+  return (
+    <div className="project-card-footer">
+      {links.map(link => (
+        <a
+          key={link.url}
+          className="project-tag"
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${link.name}: ${projectName}`}
+        >
+          {link.name}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function ProjectCard({project, isDark}) {
+  const {images, icon, projectName, projectDesc, tags, footerLink} = project;
+  return (
+    <article
+      className={
+        isDark
+          ? "project-card project-card-dark"
+          : "project-card project-card-light"
+      }
+    >
+      {images ? (
+        <div className="slider-container">
+          <Slider {...sliderSettings}>
+            {images.map((image, i) => (
+              <div key={image}>
+                <img
+                  src={image}
+                  alt={`${projectName} screenshot ${i + 1}`}
+                  className="slide-image"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </Slider>
+        </div>
+      ) : (
+        <i className={`project-icon ${icon}`} aria-hidden="true"></i>
+      )}
+      <h3 className="project-name">{projectName}</h3>
+      <p className="project-desc subTitle">{projectDesc}</p>
+      <TagList tags={tags} />
+      <ProjectLinks links={footerLink} projectName={projectName} />
+    </article>
+  );
+}
+
+export default function StartupProject() {
   const {isDark} = useContext(StyleContext);
   if (!bigProjects.display) {
     return null;
   }
 
-  var settings = {
-    dots: true,
-    infinite: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 5000,
-    pauseOnHover: true
-  };
-
   return (
-    <Fade bottom duration={1000} distance="20px">
-      <div className="main" id="projects">
+    <div className="main" id="projects">
+      <Fade bottom duration={1000} distance="20px">
         <div>
           <h1 className="skills-heading">{bigProjects.title}</h1>
-          <p
-            className={
-              isDark
-                ? "dark-mode project-subtitle"
-                : "subTitle project-subtitle"
-            }
-          >
-            {bigProjects.subtitle}
-          </p>
-
-          <div className="projects-container">
-            {bigProjects.projects.map((project, i) => {
-              return (
-                <div
-                  key={i}
-                  className={
-                    isDark
-                      ? "dark-mode project-card project-card-dark"
-                      : "project-card project-card-light"
-                  }
-                >
-                <div className="slider-container">
-                  <Slider {...settings}>{
-                    project.images.map((item,i) => {
-                      return (
-                        <div key={i}><img
-                         src={item}
-                         alt={project.projectName}
-                         className="slide-image"
-                       ></img></div>
-                     )
-                   })
-                 }</Slider>
-                </div>
-                  {/* {project.image ? (
-                    <div className="project-image">
-                      <img
-                        src={project.image}
-                        alt={project.projectName}
-                        className="card-image"
-                      ></img>
-                    </div>
-                  ) : null} */}
-                  <div className="project-detail">
-                    <h5
-                      className={isDark ? "dark-mode card-title" : "card-title"}
-                    >
-                      {project.projectName}
-                    </h5>
-                    <p
-                      className={
-                        isDark ? "dark-mode card-subtitle" : "card-subtitle"
-                      }
-                    >
-                      {project.projectDesc}
-                    </p>
-                    {project.footerLink ? (
-                      <div className="project-card-footer">
-                        {project.footerLink.map((link, i) => {
-                          return (
-                            <span
-                              key={i}
-                              className={
-                                isDark ? "dark-mode project-tag" : "project-tag"
-                              }
-                              onClick={() => openUrlInNewTab(link.url)}
-                            >
-                              {link.name}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="subTitle project-subtitle">{bigProjects.subtitle}</p>
         </div>
-      </div>
-    </Fade>
+      </Fade>
+      {[bigProjects.featured, bigProjects.projects].map((projects, i) => (
+        <Fade key={i} bottom duration={1000} distance="20px">
+          <div className="projects-container">
+            {projects.map(project => (
+              <ProjectCard
+                key={project.projectName}
+                project={project}
+                isDark={isDark}
+              />
+            ))}
+          </div>
+        </Fade>
+      ))}
+    </div>
   );
 }

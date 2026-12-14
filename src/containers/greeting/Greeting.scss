@@ -20,6 +20,10 @@
 .subTitle {
   color: $subTitle !important;
 }
+.dark-mode .subTitle,
+.dark-mode.subTitle {
+  color: $subTitleDark !important;
+}
 
 .greeting-main {
   display: flex;
@@ -33,8 +37,25 @@
   display: flex;
   margin-top: 20px;
 }
-.download-link-button {
-  text-decoration: none;
+.resume-text-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 1rem;
+  color: $buttonColor;
+  text-underline-offset: 3px;
+  &.dark-mode {
+    color: $accentDark;
+  }
+}
+.greeting-role {
+  color: $buttonColor;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0;
+}
+.dark-mode .greeting-role {
+  color: $accentDark;
 }
 
 .greeting-text {
@@ -92,11 +113,23 @@
   }
   .greeting-text-p {
     font-size: 20px;
+    line-height: 1.5;
+  }
+  .greeting-role {
+    font-size: 26px;
   }
 }
 @media (max-width: 768px) {
+  .greeting-text-div {
+    text-align: center;
+  }
   .button-greeting-div {
-    justify-content: space-around;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 12px;
+  }
+  .greeting-role {
+    font-size: 20px;
   }
   .greeting-text {
     font-size: 30px;

@@ -22,9 +22,13 @@
 .software-skill-inline > i:hover {
   color: $skillsColor;
 }
+.dark-mode .software-skill-inline > i,
+.dark-mode .software-skill-inline > p {
+  color: $subTitleDark;
+}
 .software-skill-inline > p {
   color: $subTitle;
-  font-size: 10px;
+  font-size: 0.8rem;
 }
 .software-skill-inline > i:hover ~ p {
   color: $skillsColor;

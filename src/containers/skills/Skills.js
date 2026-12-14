@@ -5,6 +5,7 @@ import {illustration, skillsSection} from "../../portfolio";
 import {Fade} from "react-reveal";
 import codingPerson from "../../assets/lottie/codingPerson";
 import DisplayLottie from "../../components/displayLottie/DisplayLottie";
+import TagList from "../../components/tagList/TagList";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function Skills() {
@@ -63,6 +64,18 @@ export default function Skills() {
           </div>
         </Fade>
       </div>
+      <Fade bottom duration={1000} distance="20px">
+        <dl className="skill-groups">
+          {skillsSection.skillGroups.map(group => (
+            <div key={group.name} className="skill-group">
+              <dt>{group.name}</dt>
+              <dd>
+                <TagList tags={group.items} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Fade>
     </div>
   );
 }

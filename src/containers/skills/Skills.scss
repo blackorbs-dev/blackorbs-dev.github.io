@@ -28,6 +28,26 @@
   color: $subTitle;
 }
 
+.skill-groups {
+  margin: 1rem 0 0;
+}
+.skill-group {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid $lightBorder1;
+
+  dt {
+    font-weight: 700;
+    font-size: 1.063rem;
+  }
+  dd {
+    margin: 0;
+  }
+}
+
 /* Media Query */
 @media (max-width: 1380px) {
   .skills-heading {
@@ -35,6 +55,9 @@
   }
 }
 @media (max-width: 768px) {
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .skills-heading {
     font-size: 30px;
     text-align: center;

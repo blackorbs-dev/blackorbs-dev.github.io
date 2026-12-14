@@ -49,6 +49,15 @@
   font-size: 22px;
 }
 
+.profile-email {
+  color: $buttonColor;
+  font-size: 1.25rem;
+  text-underline-offset: 4px;
+}
+.dark-mode .profile-email {
+  color: $accentDark;
+}
+
 .desc-prof {
   line-height: 45px;
   font-size: 19px;
